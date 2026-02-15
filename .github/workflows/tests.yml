@@ -12,8 +12,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-          cache: 'npm'
-      - run: npm ci --prefix backend 2>/dev/null || true
-      - run: npm ci --prefix frontend 2>/dev/null || true
-      - name: Run tests
-        run: echo "Add Jest/Playwright test commands here"
+      - name: Install backend
+        run: |
+          if [ -f backend/package-lock.json ]; then npm ci --prefix backend || npm install --prefix backend; else npm install --prefix backend; fi
+      - name: Build common
+        run: npm run build --prefix backend/packages/common
+      - name: Install frontend
+        run: |
+          if [ -f frontend/package-lock.json ]; then npm ci --prefix frontend || npm install --prefix frontend; else npm install --prefix frontend; fi
+      - name: Build frontend (smoke test)
+        run: npm run build --prefix frontend

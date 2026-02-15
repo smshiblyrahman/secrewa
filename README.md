@@ -112,6 +112,14 @@ securewa/
 
 **Frontend**: E2E encryption (`src/services/encryption/`), PWA (vite-plugin-pwa), push (`PushNotificationService`), voice/video (`useWebRTC`, `IncomingCall`, `ActiveCall`), group chats (`CreateGroupPage`, `/groups/new`).
 
+## CI/CD
+
+- **CI** (`.github/workflows/ci.yml`): Builds backend (common + auth, user, message) and frontend on push/PR to `main` or `develop`. Uses `npm install` when `package-lock.json` is missing; use `npm ci` when lock files exist.
+- **Tests** (`.github/workflows/tests.yml`): Installs backend + frontend and runs a smoke build.
+- **CD** (`.github/workflows/cd.yml`): Placeholder; add your deploy steps.
+
+To speed up CI and pin versions, commit lock files: run `npm install` in `backend/` and `frontend/` and commit `backend/package-lock.json` and `frontend/package-lock.json`.
+
 ## License
 
 MIT
