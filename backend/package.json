@@ -1,0 +1,8 @@
+{
+  "name": "securewa-backend",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "services/*"
+  ]
+}

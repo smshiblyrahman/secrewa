@@ -1,0 +1,58 @@
+# Full stack: Elasticsearch, MinIO, Coturn
+# Run: docker compose -f docker-compose.yml -f docker-compose.full.yml up -d
+version: '3.8'
+services:
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.11.0
+    container_name: securewa-elasticsearch
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      ES_JAVA_OPTS: "-Xms512m -Xmx512m"
+    ports:
+      - "9200:9200"
+      - "9300:9300"
+    volumes:
+      - elasticsearch_data:/usr/share/elasticsearch/data
+    networks:
+      - securewa-network
+  minio:
+    image: minio/minio:latest
+    container_name: securewa-minio
+    environment:
+      MINIO_ROOT_USER: securewa
+      MINIO_ROOT_PASSWORD: securewa_dev_pass
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio_data:/data
+    command: server /data --console-address ":9001"
+    networks:
+      - securewa-network
+  coturn:
+    image: coturn/coturn:latest
+    container_name: securewa-coturn
+    ports:
+      - "3478:3478/tcp"
+      - "3478:3478/udp"
+      - "5349:5349/tcp"
+      - "5349:5349/udp"
+      - "49152-65535:49152-65535/udp"
+    environment:
+      DETECT_EXTERNAL_IP: "yes"
+    command:
+      - -n
+      - --log-file=stdout
+      - --listening-ip=0.0.0.0
+      - --listening-port=3478
+      - --fingerprint
+      - --lt-cred-mech
+      - --user=securewa:securewa_turn_pass
+      - --realm=securewa.local
+      - --server-name=securewa.local
+    networks:
+      - securewa-network
+volumes:
+  elasticsearch_data:
+  minio_data:

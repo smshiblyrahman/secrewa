@@ -1,0 +1,20 @@
+{
+  "name": "securewa",
+  "private": true,
+  "description": "SecureWA - E2E encrypted messaging application",
+  "scripts": {
+    "docker:up": "docker compose -f backend/docker-compose.yml up -d",
+    "docker:down": "docker compose -f backend/docker-compose.yml down",
+    "backend:install": "cd backend && npm install",
+    "backend:auth": "cd backend/services/auth-service && npm run start:dev",
+    "backend:user": "cd backend/services/user-service && npm run start:dev",
+    "backend:message": "cd backend/services/message-service && npm run start:dev",
+    "backend:gateway": "cd backend/services/api-gateway && npm run start:dev",
+    "frontend:install": "cd frontend && npm install",
+    "frontend:dev": "cd frontend && npm run dev",
+    "dev": "concurrently \"npm run backend:gateway\" \"npm run backend:auth\" \"npm run backend:user\" \"npm run backend:message\" \"npm run frontend:dev\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
